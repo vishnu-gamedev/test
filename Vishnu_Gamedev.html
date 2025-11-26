@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Alex — Amsterdam-based digital storyteller. Branding, web & 3D design portfolio." />
+  <title>Alex | Digital Creator</title>
+
+  <!-- Font Awesome CDN (consider self-hosting in production) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- CSS Variables & Styles -->
+  <style>
+    /*
+      Minimal reset
+    */
+    :root{
+      --bg-black: #000000;
+      --text-white: #f5f5f5;
+      --accent-green: #C8F5C5;
+      --secondary-gray: #1a1a1a;
+      --glass-bg: rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.08);
+      --max-width: 1200px;
+      --container-padding: 20px;
+      --radius-pill: 9999px;
+      --radius-card: 16px;
+      --nav-top-offset: 20px;
+      --transition-fast: 180ms;
+      --transition-slow: 320ms;
+      --shadow-1: 0 12px 24px rgba(0,0,0,0.5);
+      --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font-sans);
+      background:var(--bg-black);
+      color:var(--text-white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link{
+      position:absolute;
+      left:-999px;
+      top:auto;
+      width:1px;
+      height:1px;
+      overflow:hidden;
+    }
+    .skip-link:focus{
+      left:var(--container-padding);
+      top:var(--nav-top-offset);
+      width:auto;
+      height:auto;
+      padding:8px 12px;
+      background:#fff;
+      color:#000;
+      z-index:2000;
+      border-radius:6px;
+    }
+
+    /* Navigation */
+    nav{
+      position:fixed;
+      top:var(--nav-top-offset);
+      left:50%;
+      transform:translateX(-50%);
+      background:var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius:50px;
+      padding:10px 18px;
+      z-index:1000;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      border:1px solid var(--glass-border);
+      box-shadow:var(--shadow-1);
+      max-width:95%;
+    }
+    nav a{
+      color:var(--text-white);
+      text-decoration:none;
+      font-size:1.05rem;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px;
+      border-radius:10px;
+    }
+    nav a:focus{outline:2px solid var(--accent-green); outline-offset:3px}
+    nav a:hover{color:var(--accent-green); transform:translateY(-2px); transition:transform var(--transition-fast) ease,color var(--transition-fast) ease}
+
+    /* Small accessible label for icons */
+    .sr-only{
+      position:absolute;
+      width:1px;height:1px;
+      padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0 0 0 0);white-space:nowrap;border:0;
+    }
+
+    /* Page container */
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:calc(80px + var(--container-padding)) var(--container-padding) 80px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    /* Hero */
+    .hero{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:28px;
+      position:relative;
+    }
+
+    .tags{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .tag{
+      background:var(--glass-bg);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding:8px 16px;
+      border-radius:var(--radius-pill);
+      font-size:0.95rem;
+      border:1px solid var(--glass-border);
+      transition:transform var(--transition-fast) ease, border-color var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+      opacity:1;
+      transform:none;
+    }
+    .tag:hover{border-color:var(--accent-green); transform:translateY(-4px); box-shadow:0 8px 20px rgba(0,0,0,0.6)}
+
+    .headline h1{
+      font-family:var(--font-serif);
+      font-weight:300;
+      font-size:clamp(2.4rem, 5vw, 4.5rem);
+      line-height:1.05;
+      margin:0;
+    }
+    .headline h1 span{display:block}
+    .subtitle{
+      font-size:clamp(0.95rem,2.2vw,1.15rem);
+      max-width:720px;
+      color:rgba(245,245,245,0.86);
+    }
+
+    /* Buttons */
+    .buttons{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 22px;
+      border-radius:var(--radius-pill);
+      font-weight:600;
+      font-size:0.98rem;
+      text-decoration:none;
+      cursor:pointer;
+      border:1px solid transparent;
+      transition:transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease, background var(--transition-fast) ease;
+      user-select:none;
+    }
+    .btn:focus{outline:3px solid rgba(200,245,197,0.18); outline-offset:3px}
+    .btn-primary{
+      background:var(--accent-green);
+      color:var(--bg-black);
+      border-color:transparent;
+    }
+    .btn-primary:hover{transform:translateY(-4px); box-shadow:0 14px 36px rgba(0,0,0,0.6)}
+    .btn-secondary{
+      background:transparent;
+      color:var(--text-white);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .btn-secondary:hover{border-color:var(--accent-green); transform:translateY(-4px)}
+
+    /* Portrait card */
+    .portrait{
+      margin-top:10px;
+      width:300px;
+      height:350px;
+      position:relative;
+      overflow:hidden;
+      border-radius:var(--radius-card);
+      box-shadow:var(--shadow-1);
+      border:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.6));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .portrait img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    /* If you want the stylized face, keep a decorative div but mark aria-hidden */
+    .portrait-decor{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      pointer-events:none;
+    }
+    .cap{
+      margin-top:22px;
+      width:150px;height:60px;
+      background:#111;border-radius:10px;
+      box-shadow:inset 0 -6px 12px rgba(255,255,255,0.02);
+    }
+    .face{
+      margin-top:36px;
+      width:120px;height:120px;border-radius:50%;
+      background:linear-gradient(180deg,#2a2a2a,#151515);
+      position:relative;
+      transform:translateY(6px);
+    }
+    .face::before{
+      content:"";
+      position:absolute;
+      left:50%;top:30px;
+      transform:translateX(-50%);
+      width:78px;height:36px;border-radius:50%;
+      background:linear-gradient(180deg,#3a3a3a,#222);
+    }
+
+    /* Responsive */
+    @media (max-width:768px){
+      nav{gap:10px;padding:8px 12px}
+      .container{padding:140px 18px 60px}
+      .portrait{width:260px;height:320px}
+    }
+    @media (max-width:480px){
+      .portrait{width:240px;height:290px}
+      .headline h1{font-size:2.4rem}
+    }
+
+    /*
+      Accessibility: respect reduced motion preference
+    */
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important; animation:none!important}
+    }
+
+    /* Initial animation states (if not reduced motion) */
+    .animate-init{opacity:0; transform:translateY(18px);}
+    .animate-in{
+      opacity:1;
+      transform:none;
+      transition:opacity var(--transition-slow) ease, transform var(--transition-slow) ease;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Primary navigation -->
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="#" aria-label="Home" title="Home">
+      <i class="fas fa-home" aria-hidden="true"></i>
+      <span class="sr-only">Home</span>
+    </a>
+    <a href="#work" aria-label="Work" title="Work">
+      <i class="fas fa-briefcase" aria-hidden="true"></i>
+      <span class="sr-only">Work</span>
+    </a>
+    <a href="#shop" aria-label="Shop" title="Shop">
+      <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+      <span class="sr-only">Shop</span>
+    </a>
+    <a href="#contact" aria-label="Contact" title="Contact">
+      <i class="fas fa-envelope" aria-hidden="true"></i>
+      <span class="sr-only">Contact</span>
+    </a>
+  </nav>
+
+  <main id="main" class="container" role="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="tags" id="tags">
+        <span class="tag animate-init">Branding</span>
+        <span class="tag animate-init">Web Design</span>
+        <span class="tag animate-init">3D Design</span>
+      </div>
+
+      <div class="headline">
+        <h1 id="hero-heading" class="animate-init">I'm Alex,<span>Digital creator.</span></h1>
+        <p class="subtitle animate-init">Amsterdam-based digital storyteller for worldwide brands. I focus on brand systems, web experiences and 3D visuals that scale.</p>
+      </div>
+
+      <div class="buttons" role="group" aria-label="Primary actions">
+        <a class="btn btn-primary animate-init" href="#work">See work <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-secondary animate-init" href="#shop">Shop products <i class="fas fa-shopping-bag" aria-hidden="true"></i></a>
+      </div>
+
+      <figure class="portrait" aria-hidden="false" role="img" aria-label="Abstract portrait representing Alex">
+        <!-- Use an optimized real photo in production with srcset & multiple formats (webp, avif) -->
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='700'><rect width='100%' height='100%' fill='%23000'/><text x='50%' y='50%' fill='%23fff' font-size='20' text-anchor='middle' dominant-baseline='middle'>Portrait placeholder</text></svg>" alt="Portrait placeholder — replace with real image" loading="lazy" />
+        <!-- purely decorative stylized elements -->
+        <div class="portrait-decor" aria-hidden="true">
+          <div class="cap" aria-hidden="true"></div>
+          <div class="face" aria-hidden="true"></div>
+        </div>
+      </figure>
+    </section>
+  </main>
+
+  <!-- Minimal script for staggered entrance & reduced motion respect -->
+  <script>
+    (function(){
+      // Respect reduced motion at runtime
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Helper to add "animate-in" after stagger
+      function staggerIn(nodes, delay = 120, start = 0){
+        if (reduceMotion){
+          nodes.forEach(n => n.classList.remove('animate-init'));
+          nodes.forEach(n => n.classList.add('animate-in'));
+          return;
+        }
+        nodes.forEach((node, i) => {
+          const t = start + i * delay;
+          setTimeout(() => {
+            node.classList.remove('animate-init');
+            node.classList.add('animate-in');
+          }, t);
+        });
+      }
+
+      // Select elements
+      const tagEls = Array.from(document.querySelectorAll('.tags .tag'));
+      const heading = document.querySelector('.headline h1');
+      const subtitle = document.querySelector('.subtitle');
+      const btns = Array.from(document.querySelectorAll('.buttons .btn'));
+      const portrait = document.querySelector('.portrait');
+
+      // Set initial state immediately (avoid race conditions)
+      [ ...tagEls, heading, subtitle, ...btns, portrait ].forEach(el=>{
+        // ensure .animate-init exists (CSS default)
+        if(!el.classList.contains('animate-init')) el.classList.add('animate-init');
+      });
+
+      // Start staggered animation (non-blocking)
+      staggerIn(tagEls, 150, 200);          // tags first
+      setTimeout(()=> staggerIn([heading, subtitle], 1, 0), 700); // headline + subtitle
+      setTimeout(()=> staggerIn(btns, 150, 0), 1000);            // buttons
+      setTimeout(()=> staggerIn([portrait], 1, 0), 1400);        // portrait
+    })();
+  </script>
+</body>
+</html>
